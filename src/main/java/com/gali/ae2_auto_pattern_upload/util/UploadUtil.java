@@ -12,6 +12,7 @@ import net.minecraft.world.World;
 
 import com.gali.ae2_auto_pattern_upload.mixin.ae2.accessor.AEBaseContainerAccessor;
 import com.gali.ae2_auto_pattern_upload.mixin.ae2.accessor.ContainerPatternTermAccessor;
+import com.gali.ae2_auto_pattern_upload.network.CraftingProviderResolver;
 import com.glodblock.github.client.gui.container.ContainerFluidPatternEncoder;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
@@ -196,9 +197,6 @@ public class UploadUtil {
         }
 
         for (Class<? extends IGridHost> hostClass : grid.getMachinesClasses()) {
-            if (!ICraftingProvider.class.isAssignableFrom(hostClass)) {
-                continue;
-            }
             IMachineSet machines = grid.getMachines(hostClass);
             if (machines == null) {
                 continue;
@@ -208,7 +206,8 @@ public class UploadUtil {
                     continue;
                 }
                 Object machine = machineNode.getMachine();
-                if (machine instanceof ICraftingProvider provider && System.identityHashCode(machine) == providerId) {
+                ICraftingProvider provider = CraftingProviderResolver.resolve(machine);
+                if (provider != null && System.identityHashCode(provider) == providerId) {
                     return provider;
                 }
             }

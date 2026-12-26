@@ -12,6 +12,7 @@ import net.minecraft.util.IChatComponent;
 import net.minecraft.util.StatCollector;
 
 import com.gali.ae2_auto_pattern_upload.mixin.ae2.accessor.AEBaseContainerAccessor;
+import com.gali.ae2_auto_pattern_upload.network.CraftingProviderResolver;
 import com.gali.ae2_auto_pattern_upload.network.ModNetwork;
 import com.glodblock.github.client.gui.container.ContainerFluidPatternEncoder;
 
@@ -78,10 +79,6 @@ public class RequestProvidersListPacket implements IMessage {
                 List<Boolean> canInstallCard = new ArrayList<Boolean>();
 
                 for (Class<? extends IGridHost> hostClass : grid.getMachinesClasses()) {
-                    if (!ICraftingProvider.class.isAssignableFrom(hostClass)) {
-                        continue;
-                    }
-
                     IMachineSet machines = grid.getMachines(hostClass);
                     if (machines == null) {
                         continue;
@@ -93,13 +90,14 @@ public class RequestProvidersListPacket implements IMessage {
                         }
 
                         Object machine = machineNode.getMachine();
-                        if (!(machine instanceof ICraftingProvider)) {
+                        ICraftingProvider provider = CraftingProviderResolver.resolve(machine);
+                        if (provider == null) {
                             continue;
                         }
 
-                        ICraftingProvider provider = (ICraftingProvider) machine;
                         long id = System.identityHashCode(provider);
-                        String name = resolveProviderName(machine);
+                        String name = resolveProviderName(
+                            CraftingProviderResolver.resolveDisplayObject(machine, provider));
 
                         // 获取空槽位数量和是否可以装卡
                         SlotInfo slotInfo = getSlotInfo(provider);

@@ -8,16 +8,17 @@
     "ae2.MixinAEBaseTileBlock",
     "ae2.MixinPartPlacement",
     "ae2.accessor.AEBaseContainerAccessor",
-    "ae2.accessor.ContainerPatternTermAccessor",
-    "ae2.accessor.GuiContainerAccessor"
+    "ae2.accessor.ContainerPatternTermAccessor"
   ],
   "client": [
+    "ae2.accessor.GuiContainerAccessor",
     "ae2.AEBaseGuiMixin",
     "ae2.GuiCraftingCPUMixin",
     "ae2.GuiPatternTermEncodeMixin",
     "ae2.GuiPatternTermExEncodeMixin",
     "ae2.ItemRepoMixin",
     "nei.MixinDefaultOverlayHandler",
+    "nei.MixinGuiRecipe",
     "nei.MixinRecipeHandlerRef",
     "nei.NEIShortcutInputHandlerMixin"
   ],

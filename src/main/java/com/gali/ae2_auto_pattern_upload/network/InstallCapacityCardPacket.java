@@ -12,6 +12,7 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.StatCollector;
 
 import com.gali.ae2_auto_pattern_upload.mixin.ae2.accessor.AEBaseContainerAccessor;
+import com.gali.ae2_auto_pattern_upload.network.CraftingProviderResolver;
 import com.gali.ae2_auto_pattern_upload.network.provider.ProvidersListS2CPacket;
 import com.glodblock.github.client.gui.container.ContainerFluidPatternEncoder;
 
@@ -210,10 +211,6 @@ public class InstallCapacityCardPacket implements IMessage {
 
         private IInterfaceHost findInterfaceById(IGrid grid, long providerId) {
             for (Class<? extends IGridHost> hostClass : grid.getMachinesClasses()) {
-                if (!ICraftingProvider.class.isAssignableFrom(hostClass)) {
-                    continue;
-                }
-
                 IMachineSet machines = grid.getMachines(hostClass);
                 if (machines == null) {
                     continue;
@@ -225,14 +222,14 @@ public class InstallCapacityCardPacket implements IMessage {
                     }
 
                     Object machine = machineNode.getMachine();
-                    if (!(machine instanceof ICraftingProvider)) {
+                    ICraftingProvider provider = CraftingProviderResolver.resolve(machine);
+                    if (provider == null) {
                         continue;
                     }
 
-                    ICraftingProvider provider = (ICraftingProvider) machine;
                     long id = System.identityHashCode(provider);
-                    if (id == providerId && machine instanceof IInterfaceHost) {
-                        return (IInterfaceHost) machine;
+                    if (id == providerId && provider instanceof IInterfaceHost host) {
+                        return host;
                     }
                 }
             }
@@ -349,10 +346,6 @@ public class InstallCapacityCardPacket implements IMessage {
             List<Boolean> canInstallCard = new ArrayList<Boolean>();
 
             for (Class<? extends IGridHost> hostClass : grid.getMachinesClasses()) {
-                if (!ICraftingProvider.class.isAssignableFrom(hostClass)) {
-                    continue;
-                }
-
                 IMachineSet machines = grid.getMachines(hostClass);
                 if (machines == null) {
                     continue;
@@ -364,13 +357,14 @@ public class InstallCapacityCardPacket implements IMessage {
                     }
 
                     Object machine = machineNode.getMachine();
-                    if (!(machine instanceof ICraftingProvider)) {
+                    ICraftingProvider provider = CraftingProviderResolver.resolve(machine);
+                    if (provider == null) {
                         continue;
                     }
 
-                    ICraftingProvider provider = (ICraftingProvider) machine;
                     long id = System.identityHashCode(provider);
-                    String name = resolveProviderName(machine);
+                    String name = resolveProviderName(
+                        CraftingProviderResolver.resolveDisplayObject(machine, provider));
 
                     // 获取槽位信息和是否可以装卡
                     SlotInfo slotInfo = getSlotInfo(provider);

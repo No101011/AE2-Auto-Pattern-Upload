@@ -27,7 +27,7 @@ import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.IChatComponent;
 import net.minecraft.util.StatCollector;
-import net.moecraft.nechar.NecharUtils;
+import net.moecraft.nechar.NotEnoughCharacters;
 
 import com.gali.ae2_auto_pattern_upload.network.InstallCapacityCardPacket;
 import com.gali.ae2_auto_pattern_upload.network.ModNetwork;
@@ -424,7 +424,7 @@ public class GuiProviderSelect extends GuiScreen {
         // 如果安装了 NeverEnoughCharacters，使用拼音搜索
         if (Loader.isModLoaded("nechar")) {
             try {
-                return NecharUtils.contain(name, query, true);
+                return NotEnoughCharacters.CONTEXT.contains(name, query);
             } catch (Throwable ignored) {
                 // 如果 API 调用失败，回退到普通匹配
             }

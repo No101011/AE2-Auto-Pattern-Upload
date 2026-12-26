@@ -13,6 +13,7 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.IChatComponent;
 import net.minecraft.util.StatCollector;
 
+import com.gali.ae2_auto_pattern_upload.network.CraftingProviderResolver;
 import com.gali.ae2_auto_pattern_upload.network.ModNetwork;
 import com.gali.ae2_auto_pattern_upload.util.RecipeNameUtil;
 import com.gali.ae2_auto_pattern_upload.util.UploadUtil;
@@ -189,9 +190,6 @@ public class AutoUploadPatternPacket implements IMessage {
             // Collect all providers
             List<ProviderInfo> allProviders = new ArrayList<>();
             for (Class<? extends IGridHost> hostClass : grid.getMachinesClasses()) {
-                if (!ICraftingProvider.class.isAssignableFrom(hostClass)) {
-                    continue;
-                }
                 IMachineSet machines = grid.getMachines(hostClass);
                 if (machines == null) {
                     continue;
@@ -201,11 +199,13 @@ public class AutoUploadPatternPacket implements IMessage {
                         continue;
                     }
                     Object machine = machineNode.getMachine();
-                    if (!(machine instanceof ICraftingProvider provider)) {
+                    ICraftingProvider provider = CraftingProviderResolver.resolve(machine);
+                    if (provider == null) {
                         continue;
                     }
 
-                    String providerName = resolveProviderName(machine);
+                    String providerName = resolveProviderName(
+                        CraftingProviderResolver.resolveDisplayObject(machine, provider));
                     String normalizedProviderName = RecipeNameUtil.normalizeKey(providerName);
                     boolean hasEmpty = hasEmptySlot(provider);
                     boolean canInstall = canInstallCapacityCard(provider);

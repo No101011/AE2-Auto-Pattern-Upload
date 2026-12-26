@@ -5,6 +5,7 @@ import net.minecraft.inventory.Container;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChatComponentTranslation;
 
+import com.gali.ae2_auto_pattern_upload.network.CraftingProviderResolver;
 import com.gali.ae2_auto_pattern_upload.util.UploadUtil;
 
 import appeng.api.networking.IGrid;
@@ -118,9 +119,6 @@ public class UploadPatternPacket implements IMessage {
 
         private ICraftingProvider findProvider(IGrid grid, long providerId) {
             for (Class<? extends IGridHost> hostClass : grid.getMachinesClasses()) {
-                if (!ICraftingProvider.class.isAssignableFrom(hostClass)) {
-                    continue;
-                }
                 IMachineSet machines = grid.getMachines(hostClass);
                 if (machines == null) {
                     continue;
@@ -130,11 +128,9 @@ public class UploadPatternPacket implements IMessage {
                         continue;
                     }
                     Object machine = machineNode.getMachine();
-                    if (!(machine instanceof ICraftingProvider)) {
-                        continue;
-                    }
-                    if (System.identityHashCode(machine) == providerId) {
-                        return (ICraftingProvider) machine;
+                    ICraftingProvider provider = CraftingProviderResolver.resolve(machine);
+                    if (provider != null && System.identityHashCode(provider) == providerId) {
+                        return provider;
                     }
                 }
             }
