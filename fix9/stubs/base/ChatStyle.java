@@ -1,0 +1,1 @@
+package net.minecraft.util; public class ChatStyle {public ChatStyle func_150238_a(EnumChatFormatting f){return this;}public ChatStyle func_150241_a(net.minecraft.event.ClickEvent e){return this;} public ChatStyle func_150228_d(Boolean b){return this;}}

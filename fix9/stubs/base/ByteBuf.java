@@ -1,0 +1,1 @@
+package io.netty.buffer; public class ByteBuf {public java.util.Queue<Integer> q=new java.util.LinkedList<>(); public Object extra; public int readInt(){return q.remove();} public ByteBuf writeInt(int n){q.add(n);return this;} public int readableBytes(){return extra==null?0:1;}}

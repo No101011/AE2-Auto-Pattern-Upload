@@ -1,0 +1,1 @@
+package cpw.mods.fml.common.network.simpleimpl; public class MessageContext { public net.minecraft.network.NetHandlerPlayServer server=new net.minecraft.network.NetHandlerPlayServer(); public net.minecraft.network.NetHandlerPlayServer getServerHandler(){return server;} }

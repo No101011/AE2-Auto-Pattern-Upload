@@ -1,0 +1,1 @@
+package cpw.mods.fml.common.network; public class ByteBufUtils {public static net.minecraft.item.ItemStack readItemStack(io.netty.buffer.ByteBuf b){net.minecraft.item.ItemStack s=new net.minecraft.item.ItemStack();s.field_77994_a=(byte)b.item;return s;}public static void writeItemStack(io.netty.buffer.ByteBuf b,net.minecraft.item.ItemStack s){b.item=(byte)s.field_77994_a;}}

@@ -1,0 +1,1 @@
+package net.minecraft.inventory; public interface IInventory {int func_70302_i_(); net.minecraft.item.ItemStack func_70301_a(int i);void func_70299_a(int i,net.minecraft.item.ItemStack s);default void func_70296_d(){}}

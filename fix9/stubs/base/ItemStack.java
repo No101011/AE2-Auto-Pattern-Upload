@@ -1,0 +1,1 @@
+package net.minecraft.item; public class ItemStack {public int encodedAt; public Item item; public Item func_77973_b(){return item;} public ItemStack func_77946_l(){ItemStack s=new ItemStack();s.item=item;s.encodedAt=encodedAt;return s;}}

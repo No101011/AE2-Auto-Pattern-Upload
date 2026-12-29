@@ -1,0 +1,1 @@
+package net.minecraft.world; public class World {public net.minecraft.tileentity.TileEntity origin,target;public boolean func_72899_e(int x,int y,int z){return target!=null;}public net.minecraft.tileentity.TileEntity func_147438_o(int x,int y,int z){return x==0?origin:target;}public WorldProvider field_73011_w=new WorldProvider();}

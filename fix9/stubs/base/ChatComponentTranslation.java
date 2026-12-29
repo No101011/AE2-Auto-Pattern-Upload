@@ -1,0 +1,1 @@
+package net.minecraft.util; public class ChatComponentTranslation implements IChatComponent {public ChatComponentTranslation(String s,Object... o){} public IChatComponent func_150257_a(IChatComponent c){return this;}}

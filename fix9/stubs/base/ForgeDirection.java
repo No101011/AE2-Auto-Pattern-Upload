@@ -1,0 +1,1 @@
+package net.minecraftforge.common.util; public enum ForgeDirection { DOWN,UP,NORTH,SOUTH,WEST,EAST,UNKNOWN;public static ForgeDirection[] VALID_DIRECTIONS=java.util.Arrays.copyOf(values(),6);public static ForgeDirection getOrientation(int i){return values()[i];}}

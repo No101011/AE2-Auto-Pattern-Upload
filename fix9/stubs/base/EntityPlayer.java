@@ -1,0 +1,1 @@
+package net.minecraft.entity.player; public class EntityPlayer { public net.minecraft.inventory.Container field_71070_bA; public net.minecraft.world.World field_70170_p=new net.minecraft.world.World(); public void func_145747_a(net.minecraft.util.IChatComponent x){} public java.util.UUID func_110124_au(){return new java.util.UUID(1,2);} }

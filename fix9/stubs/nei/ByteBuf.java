@@ -1,0 +1,1 @@
+package io.netty.buffer; public class ByteBuf { public long count; public int size; public int item;public int readableBytes(){return size;}public ByteBuf writeLong(long c){count=c;size=8;return this;} public long readLong(){size=0;return count;} }
