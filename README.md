@@ -2,7 +2,7 @@
 
 在 AE2 样板终端里把编码样板直接上传到目标接口。机器多的时候，可以按名称、电路编号或透镜查找接口，也可以让模组自动选择目标。
 
-**[下载 Fix9 Mixed 实验版（JAR）](https://github.com/No101011/AE2-Auto-Pattern-Upload/raw/refs/heads/1.7.10-GTNH/downloads/ae2_auto_pattern_upload-2.0.0-GTNH_293-Fix9-CN2-UI-LayoutExp2-Mixed.jar)** · [补丁源码与构建说明](fix9/) · [上游原版说明](README.upstream.md)
+**[下载 Fix9 Mixed 实验版（JAR）](https://github.com/No101011/AE2-Auto-Pattern-Upload/releases/download/v2.0.0-GTNH-2.9.3-Fix9-Mixed/ae2_auto_pattern_upload-2.0.0-GTNH_293-Fix9-CN2-UI-LayoutExp2-Mixed.jar)** · [更新日志](https://github.com/No101011/AE2-Auto-Pattern-Upload/releases/tag/v2.0.0-GTNH-2.9.3-Fix9-Mixed) · [构建与测试](BUILDING.md) · [运行时代码](src/com/gali/ae2_auto_pattern_upload/)
 
 适用于 Minecraft 1.7.10 / GT New Horizons 2.9.3，使用 Java 17 构建和测试。当前提供的是带分栏列表的 `LayoutExp2-Mixed` 版本，游戏内版本号显示为 `2.0.0-GTNH_293-Fix9`。
 
@@ -34,11 +34,11 @@
 
 名称中有“激光”“蚀刻”“透镜”等提示时，可用已识别的材料简称。其他机器建议写透镜全称。例如 `设备-钻石` 中的“钻石”会按自定义标签显示。每类内部保留输入顺序和重复项。
 
-## 来源和验证
+## 开发与验证
 
-本仓库 fork 自 [WAP2080560553 的 GTNH 2.9.2 分支](https://github.com/WAP2080560553/AE2-Auto-Pattern-Upload)，保留其 `1.1.4` 工程、[LICENSE](LICENSE) 和 [LICENSE-MIT](LICENSE-MIT)。感谢原作者 [GaLi](https://github.com/GaLicn/AE2-Auto-Pattern-Upload) 和改版作者 [C-H716](https://github.com/C-H716/AE2-Auto-Pattern-Upload)。
+本仓库维护 Fix9 Mixed 的补丁源码和测试。构建时使用 [C-H716](https://github.com/C-H716/AE2-Auto-Pattern-Upload) 的 `2.0.0-GTNH_290-Fix.jar` 作为输入，在仓库根目录运行 [build.py](build.py)。所需依赖、命令和代码目录见 [构建说明](BUILDING.md)。
 
-这里发布的 Fix9 从 C-H716 的 `2.0.0-GTNH_290-Fix.jar` 应用 [fix9](fix9/) 下的补丁生成，保留 JAR 内原有的 MIT 许可和作者信息。根目录的 Gradle 工程仍对应上游版本，构建 Fix9 请使用 [独立构建说明](fix9/README.md)。
+感谢原作者 [GaLi](https://github.com/GaLicn/AE2-Auto-Pattern-Upload)、改版作者 C-H716 和本仓库的 [fork 来源](https://github.com/WAP2080560553/AE2-Auto-Pattern-Upload)。[署名与许可记录](NOTICE.md)
 
 已核对重建结果和发布包，并通过字节码校验及模拟界面测试，覆盖数字搜索、接口选择、透镜排版和 720 种混合排列。此次发布未在实际客户端和多人服务器中完成端到端测试。
 

@@ -1,3 +1,16 @@
+# 署名与许可记录
+
+## Fix9 的基础模组
+
+AE2 Auto Pattern Upload 由 GaLi 原创，C-H716 扩展。Fix9 构建使用 C-H716 的 `2.0.0-GTNH_290-Fix`。基础 JAR 内的 `LICENSE`、作者和来源信息随成品保留。
+
+## 仓库来源
+
+本仓库 fork 自 [WAP2080560553/AE2-Auto-Pattern-Upload](https://github.com/WAP2080560553/AE2-Auto-Pattern-Upload/tree/6efa22f40bf5780e44dc3c5239dd2f36a9bc642f)。下文收录旧工程的署名和许可原文，便于追溯历史版本。
+
+### LICENSE
+
+```text
 MIT + NO CLAUDE License (MITNC-1.0)
 SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
@@ -87,3 +100,30 @@ is furnished to do so, subject to the following conditions:
    CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
    TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
    OR THE USE OR OTHER DEALINGS IN THE WORK.
+```
+
+### LICENSE-MIT
+
+```text
+MIT License
+
+Copyright (c) 2021 Johann Bernhardt
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
