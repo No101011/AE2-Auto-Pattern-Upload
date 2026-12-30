@@ -1,5 +1,9 @@
 # AE2 Auto Pattern Upload · GTNH 2.9.3 改版
 
+> **维护说明**
+>
+> 这是我在原模组基础上用 Vibe Coding 做的个人改版。后续大概率不会再更新，除非我在游玩时遇到 Bug，或发现严重影响游戏体验的 Bug。
+
 在 AE2 样板终端里把编码样板直接上传到目标接口。机器多的时候，可以按名称、电路编号或透镜查找接口，也可以让模组自动选择目标。
 
 **[下载 Fix9 Mixed 实验版（JAR）](https://github.com/No101011/AE2-Auto-Pattern-Upload/releases/download/v2.0.0-GTNH-2.9.3-Fix9-Mixed/ae2_auto_pattern_upload-2.0.0-GTNH_293-Fix9-CN2-UI-LayoutExp2-Mixed.jar)** · [更新日志](https://github.com/No101011/AE2-Auto-Pattern-Upload/releases/tag/v2.0.0-GTNH-2.9.3-Fix9-Mixed) · [构建与测试](BUILDING.md) · [运行时代码](src/com/gali/ae2_auto_pattern_upload/)
